@@ -4,6 +4,10 @@
 
 @layer base {
   :root {
+    /* Font families loaded via Google Fonts <link> in app/layout.tsx
+       (next/font would emit binary .woff2 files into the export). */
+    --font-inter: "Inter";
+    --font-fraunces: "Fraunces";
     --background: 160 30% 99%;
     --foreground: 190 45% 12%;
     --card: 0 0% 100%;
