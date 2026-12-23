@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 160 30% 99%;
+    --foreground: 190 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 190 45% 12%;
+    --primary: 174 72% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 40% 94%;
+    --secondary-foreground: 174 60% 22%;
+    --muted: 160 25% 95%;
+    --muted-foreground: 190 20% 40%;
+    --accent: 160 40% 92%;
+    --accent-foreground: 174 60% 22%;
+    --border: 160 25% 88%;
+    --input: 160 25% 85%;
+    --ring: 174 72% 40%;
+    --radius: 0.9rem;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; }
+}

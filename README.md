@@ -1,50 +1,61 @@
-# ShifaCare Clinic — Demo Website
+# ShifaCare Clinic — Next.js + Supabase
 
-A premium, mobile-responsive clinic/doctor website **demo template** built for freelancing client pitches by **Waqas Mahsood**.
+A premium clinic website with online appointment booking, built with the modern
+full-stack tools professional teams use:
 
-> **This is a demo.** "ShifaCare Clinic", the doctor names, fees, timings, address and patient testimonials are sample content. Everything can be customized with a real client's clinic name, doctors, photos, fees, timings and location.
+| Layer | Technology |
+|---|---|
+| Framework | **Next.js** (App Router) + **React** + **TypeScript** |
+| Styling | **Tailwind CSS** |
+| UI components | **shadcn/ui**-style components (`components/ui/`) |
+| Animation | **Framer Motion** |
+| Icons | **Lucide React** |
+| Database | **Supabase** (PostgreSQL) |
+| Hosting | **Vercel** |
 
-## Features
+## Run locally
 
-- Sticky glass header with mobile hamburger menu
-- Hero section with trust stats (animated counters), floating info cards and doctor photo
-- Services grid — General Medicine, Dental, Child Care, Gynecology, Lab Tests, Emergency — with fees in Rs
-- Doctor cards with photos, specialties, timings, ratings and per-doctor booking
-- **WhatsApp appointment booking form** — name, phone, doctor/service, date (today onwards), time slot and message; opens WhatsApp with a pre-filled, formatted appointment request
-- Timings & fees table, "Why choose us" section
-- Patient testimonials slider (sample reviews for demo)
-- Health tips cards and FAQ accordion
-- Contact cards, stylized map placeholder with "Get Directions" button
-- Floating WhatsApp button, back-to-top, scroll-reveal animations
-- SEO meta + Open Graph tags, inline SVG favicon
-- Clean white / teal-emerald design with subtle gold accents, Fraunces + Inter typography
-- Fully responsive — designed mobile-first for patients booking from their phones
+```bash
+npm install
+npm run dev
+```
 
-## Tech
+Open http://localhost:3000 — the site works immediately in **demo mode**
+(appointments are saved in the browser and can be sent on WhatsApp).
 
-- Single self-contained `index.html` (HTML + CSS + vanilla JavaScript)
-- Google Fonts (Fraunces, Inter)
-- Stock photos from Unsplash
-- No build step, no dependencies — works on any static hosting
+## Connect Supabase (real bookings) — 5 minutes, free
 
-## Deploy on GitHub Pages
+1. Go to https://supabase.com and create a free account + new project.
+2. In the project, open **SQL Editor**, paste everything from
+   `supabase/schema.sql`, and click **Run**. This creates the
+   `appointments` table.
+3. Open **Project Settings → API** and copy:
+   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
+   - **anon public key** → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Create a file named `.env.local` (copy `.env.example`) and paste the values.
+5. Restart `npm run dev`. Bookings now save to Supabase, and the admin page
+   (`/admin`) shows them live from the database.
 
-1. Create a repository (e.g. `clinic-website-demo`) on GitHub.
-2. Push `index.html` and this `README.md` to the `main` branch.
-3. Go to **Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save**.
-4. The site goes live at `https://<username>.github.io/clinic-website-demo/`.
+## Deploy on Vercel — free
 
-## Customizing for a Real Client
+1. Push this folder to a GitHub repository.
+2. Go to https://vercel.com → **Add New → Project** → import the repo.
+3. In **Environment Variables**, add the two Supabase values above
+   (and optionally `NEXT_PUBLIC_WHATSAPP_NUMBER`).
+4. Click **Deploy**. Every future GitHub push redeploys automatically.
 
-- **Clinic name/logo:** search and replace `ShifaCare` in `index.html`.
-- **WhatsApp number:** change `WHATSAPP` in the script (and the `wa.me/` / `tel:` links) to the client's number.
-- **Doctors:** replace names, specialties, timings and photo URLs in the Doctors section and the booking form dropdown.
-- **Fees & timings:** edit the Services cards and the Timings & Fees table.
-- **Address/map:** replace the demo address; optionally swap the styled map card for a Google Maps embed of the real location.
-- **Testimonials:** replace sample reviews with real patient feedback (with permission).
-- **Colors:** adjust the CSS variables at the top of the `<style>` block (`--teal`, `--gold`, etc.).
+## Admin panel
 
-## Notes
+- URL: `/admin`
+- Demo password: `clinic123` (change `DEMO_PASSWORD` in `app/admin/page.tsx`)
+- For a real client, protect it properly with **Supabase Auth** and tighten
+  the Row Level Security policy — instructions are inside `supabase/schema.sql`.
 
-- Booking requests currently open in WhatsApp (demo number). For a production clinic, the same form can later connect to a backend/admin panel for token management and reminders.
-- Remove the "DEMO WEBSITE" ribbon and demo notes before delivering to a paying client.
+## Customise for a client
+
+- Clinic name, doctors, services, fees, testimonials, FAQ: `lib/data.ts`
+- Colours: `tailwind.config.ts` (`teal2`, `gold`) and `app/globals.css`
+- WhatsApp number: `NEXT_PUBLIC_WHATSAPP_NUMBER` env var
+- Photos: replace the Unsplash URLs in `lib/data.ts` / `components/hero.tsx`
+
+Demo website by **Waqas Mahsood** — Software Engineer, Pakistan.
