@@ -1,12 +1,14 @@
 import { MessageCircle } from "lucide-react";
 import { WHATSAPP } from "@/lib/data";
+
 export function WhatsAppFloat() {
   return (
     <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Assalam-o-Alaikum, I want to book an appointment at ShifaCare Clinic.")}`}
       target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25d366] text-white shadow-xl shadow-green-600/30 transition hover:scale-105">
-      <span className="absolute inset-0 animate-ping rounded-full bg-[#25d366]/40" />
-      <MessageCircle className="relative h-7 w-7" />
+      className="group fixed bottom-24 right-4 z-50 flex items-center gap-2 rounded-full bg-[#25d366] py-3 pl-3.5 pr-4 font-semibold text-white shadow-xl shadow-green-600/30 transition hover:scale-[1.04] sm:bottom-6 sm:right-6">
+      <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25d366]/35" />
+      <MessageCircle className="h-6 w-6" />
+      <span className="hidden text-sm sm:block">WhatsApp us</span>
     </a>
   );
 }

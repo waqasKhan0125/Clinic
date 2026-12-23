@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { MobileBookBar } from "@/components/mobile-book-bar";
 
 // Fonts are loaded via Google Fonts <link> tags instead of next/font.
 // next/font self-hosts binary .woff2 files into the static export, and the
@@ -22,16 +23,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="font-sans">
-        <div className="bg-teal2-900 text-center text-[11px] font-semibold tracking-[0.18em] text-gold-400 py-1.5">DEMO WEBSITE — CUSTOMISED FOR YOUR CLINIC</div>
+        <div className="bg-pine-950 text-center text-[10px] font-semibold tracking-[0.22em] text-gold-300 py-1.5">DEMO WEBSITE — CUSTOMISED FOR YOUR CLINIC</div>
         <Header />
         <main>{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <MobileBookBar />
       </body>
     </html>
   );

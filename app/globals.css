@@ -4,28 +4,52 @@
 
 @layer base {
   :root {
-    /* Font families loaded via Google Fonts <link> in app/layout.tsx
-       (next/font would emit binary .woff2 files into the export). */
     --font-inter: "Inter";
     --font-fraunces: "Fraunces";
-    --background: 160 30% 99%;
-    --foreground: 190 45% 12%;
+    --background: 150 40% 99%;
+    --foreground: 172 45% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 190 45% 12%;
-    --primary: 174 72% 32%;
+    --card-foreground: 172 45% 10%;
+    --primary: 163 74% 27%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 160 40% 94%;
-    --secondary-foreground: 174 60% 22%;
-    --muted: 160 25% 95%;
-    --muted-foreground: 190 20% 40%;
-    --accent: 160 40% 92%;
-    --accent-foreground: 174 60% 22%;
-    --border: 160 25% 88%;
-    --input: 160 25% 85%;
-    --ring: 174 72% 40%;
-    --radius: 0.9rem;
+    --secondary: 152 45% 94%;
+    --secondary-foreground: 163 60% 20%;
+    --muted: 152 35% 95%;
+    --muted-foreground: 170 18% 38%;
+    --accent: 152 45% 93%;
+    --accent-foreground: 163 60% 20%;
+    --border: 152 28% 88%;
+    --input: 152 25% 84%;
+    --ring: 163 70% 34%;
+    --radius: 1rem;
   }
   * { @apply border-border; }
   html { scroll-behavior: smooth; }
-  body { @apply bg-background text-foreground antialiased; }
+  body { @apply bg-background text-foreground antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: #17745a; color: #fff; }
+}
+
+@layer utilities {
+  .bg-mesh {
+    background:
+      radial-gradient(52rem 30rem at 85% -10%, rgba(127,205,177,.38), transparent 60%),
+      radial-gradient(40rem 26rem at -10% 20%, rgba(210,236,223,.75), transparent 60%),
+      radial-gradient(30rem 20rem at 55% 115%, rgba(236,210,138,.20), transparent 60%),
+      linear-gradient(180deg, #f2faf6 0%, #ffffff 78%);
+  }
+  .bg-mesh-dark {
+    background:
+      radial-gradient(46rem 26rem at 90% -20%, rgba(71,173,141,.35), transparent 60%),
+      radial-gradient(36rem 24rem at -10% 110%, rgba(212,160,23,.16), transparent 60%),
+      linear-gradient(150deg, #0a352c 0%, #06231d 100%);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(18,93,73,.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(18,93,73,.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(70% 60% at 50% 30%, black, transparent);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, black, transparent);
+  }
+  .text-balance { text-wrap: balance; }
 }

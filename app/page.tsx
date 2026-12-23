@@ -1,223 +1,337 @@
-import { Stethoscope, Sparkles, Baby, HeartPulse, FlaskConical, Siren, Star, Clock3, MapPin, Phone, Mail, Navigation, ShieldCheck, Timer, Wallet, ArrowRight } from "lucide-react";
+import {
+  Stethoscope, Sparkles, Baby, HeartPulse, FlaskConical, Siren, Star, Clock3,
+  MapPin, Phone, Mail, Navigation, ShieldCheck, Timer, Wallet, ArrowRight,
+  CalendarCheck, MessageCircle, BadgeCheck, Plus,
+} from "lucide-react";
 import { Hero } from "@/components/hero";
 import { Reveal } from "@/components/reveal";
 import { BookingForm } from "@/components/booking-form";
 import { BookButton } from "@/components/book-button";
 import { Faq } from "@/components/faq";
 import { Testimonials } from "@/components/testimonials";
-import { Card, CardContent } from "@/components/ui/card";
+import { StatsBand } from "@/components/stats-band";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { services, doctors, WHATSAPP } from "@/lib/data";
+import { services, doctors, specialties, WHATSAPP } from "@/lib/data";
+import { cn } from "@/lib/utils";
 
 const icons: Record<string, any> = { Stethoscope, Sparkles, Baby, HeartPulse, FlaskConical, Siren };
 
-function SectionHead({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
+function SectionHead({ kicker, title, sub, dark = false }: {
+  kicker: string; title: React.ReactNode; sub?: string; dark?: boolean;
+}) {
   return (
     <Reveal className="mx-auto max-w-2xl text-center">
       <Badge variant="gold">{kicker}</Badge>
-      <h2 className="mt-4 font-serif text-3xl font-bold text-teal2-900 sm:text-4xl">{title}</h2>
-      {sub && <p className="mt-3 text-muted-foreground">{sub}</p>}
+      <h2 className={cn("text-balance mt-5 font-serif text-4xl font-medium leading-[1.12] tracking-tight sm:text-[2.75rem]",
+        dark ? "text-white" : "text-pine-950")}>{title}</h2>
+      {sub && <p className={cn("mt-4 text-lg leading-relaxed", dark ? "text-pine-100/75" : "text-pine-950/60")}>{sub}</p>}
     </Reveal>
   );
 }
+
+const em = (t: string) => <em className="font-medium italic text-pine-600">{t}</em>;
 
 export default function Home() {
   return (
     <>
       <Hero />
 
-      {/* quick strip */}
-      <section className="border-y bg-teal2-900 text-white">
-        <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 text-center sm:grid-cols-3 sm:px-6">
-          {[[Siren, "Emergency 24/7", "First aid, stitches & drip"], [Wallet, "Consultation from Rs 700", "Honest, open pricing"], [FlaskConical, "Same-Day Lab Reports", "Sent on your WhatsApp"]].map(([Icon, t, s]: any) => (
-            <div key={t} className="flex items-center justify-center gap-3">
-              <Icon className="h-6 w-6 text-gold-400" />
-              <span className="text-left leading-tight"><b className="block text-sm sm:text-base">{t}</b><span className="text-xs text-teal2-100/75">{s}</span></span>
-            </div>
+      {/* specialties marquee */}
+      <section aria-hidden className="overflow-hidden border-y border-pine-100 bg-white py-5">
+        <div className="flex w-max animate-marquee items-center gap-10 pr-10 hover:[animation-play-state:paused]">
+          {[...specialties, ...specialties].map((s, i) => (
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-serif text-lg italic text-pine-900/55">
+              {s} <Plus className="h-4 w-4 text-gold-500" />
+            </span>
           ))}
         </div>
       </section>
 
-      {/* services */}
-      <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
-        <SectionHead kicker="Our Services" title="Complete care for the whole family" sub="One clinic for every member of your family — from babies to grandparents." />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* services — bento */}
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-20 sm:px-6 lg:py-28">
+        <SectionHead kicker="Our Services" title={<>Complete care for {em("the whole family")}</>}
+          sub="One clinic for every member of your family — from babies to grandparents, with fees told upfront." />
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => {
             const Icon = icons[s.icon];
+            const featured = i === 0;
+            const wide = i === 4;
             return (
-              <Reveal key={s.name} delay={i * 0.06}>
-                <Card className="group h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-teal2-600/10">
-                  <CardContent className="p-6">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal2-50 text-teal2-700 transition group-hover:bg-teal2-600 group-hover:text-white">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <h3 className="mt-4 font-serif text-xl font-bold text-teal2-900">{s.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                    <div className="mt-5 flex items-center justify-between">
-                      <span className="font-serif text-lg font-bold text-teal2-700">{s.fee ? `Rs ${s.fee.toLocaleString()}` : "24/7 Open"}</span>
-                      <BookButton service={s.name} label="Book" variant="outline" />
+              <Reveal key={s.name} delay={(i % 4) * 0.07}
+                className={cn(featured && "md:col-span-2 lg:row-span-2", wide && "md:col-span-2")}>
+                <article className={cn(
+                  "group relative flex h-full flex-col overflow-hidden rounded-[1.8rem] bg-white shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift",
+                  featured && "min-h-[26rem] lg:min-h-full")}>
+                  {featured ? (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.img} alt={s.name} loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-pine-950/90 via-pine-950/35 to-transparent" />
+                      <div className="relative mt-auto p-7 text-white sm:p-8">
+                        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-white backdrop-blur-md">
+                          <Icon className="h-6 w-6" />
+                        </span>
+                        <h3 className="mt-4 font-serif text-3xl font-medium">{s.name}</h3>
+                        <p className="mt-2 max-w-md leading-relaxed text-white/80">{s.desc}</p>
+                        <div className="mt-6 flex items-center justify-between">
+                          <span className="font-serif text-2xl font-semibold">Rs {s.fee.toLocaleString()}
+                            <span className="ml-2 align-middle font-sans text-xs font-medium uppercase tracking-wider text-white/60">consultation</span>
+                          </span>
+                          <BookButton service={s.name} label="Book visit" variant="gold" />
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <div className={cn("flex h-full gap-5 p-6 sm:p-7", wide ? "flex-row items-center" : "flex-col")}>
+                      <div className={cn("relative shrink-0 overflow-hidden rounded-2xl", wide ? "hidden h-28 w-36 sm:block" : "h-36 w-full")}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.img} alt={s.name} loading="lazy"
+                          className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                        <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/90 text-pine-700 shadow-soft backdrop-blur">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                      </div>
+                      <div className="flex flex-1 flex-col">
+                        <h3 className="font-serif text-[1.35rem] font-semibold tracking-tight text-pine-950">{s.name}</h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-pine-950/60">{s.desc}</p>
+                        <div className="mt-auto flex items-center justify-between pt-5">
+                          <span className="font-serif text-lg font-semibold text-pine-800">
+                            {s.fee ? <>Rs {s.fee.toLocaleString()}<span className="ml-1.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-pine-950/40">from</span></> : "Open 24/7"}
+                          </span>
+                          <BookButton service={s.name} label="Book" variant="outline" />
+                        </div>
+                      </div>
                     </div>
-                  </CardContent>
-                </Card>
+                  )}
+                </article>
               </Reveal>
             );
           })}
         </div>
       </section>
 
-      {/* doctors */}
-      <section id="doctors" className="scroll-mt-24 bg-gradient-to-b from-teal2-50 to-white py-16 lg:py-24">
+      {/* how it works */}
+      <section id="how" className="scroll-mt-28 bg-mint-50 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHead kicker="Our Doctors" title="Meet the specialists behind your care" sub="Qualified, experienced and known for listening first." />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {doctors.map((d, i) => (
-              <Reveal key={d.name} delay={i * 0.07}>
-                <Card className="group h-full overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-teal2-600/10">
-                  <div className="relative overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={d.img} alt={d.name} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
-                    <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-teal2-900 shadow">
-                      <Star className="h-3.5 w-3.5 fill-gold-500 text-gold-500" /> {d.rating.toFixed(1)}
-                    </span>
-                  </div>
-                  <CardContent className="p-5">
-                    <h3 className="font-serif text-lg font-bold text-teal2-900">{d.name}</h3>
-                    <p className="text-sm font-medium text-teal2-600">{d.specialty} · {d.degree}</p>
-                    <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Clock3 className="h-3.5 w-3.5" /> {d.timing}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{d.experience} experience · Fee Rs {d.fee.toLocaleString()}</p>
-                    <BookButton doctor={d.name} className="mt-4 w-full" />
-                  </CardContent>
-                </Card>
+          <SectionHead kicker="How it works" title={<>Seen by a doctor in {em("three simple steps")}</>} />
+          <div className="relative mt-14 grid gap-5 md:grid-cols-3">
+            <div aria-hidden className="absolute left-0 right-0 top-10 hidden border-t-2 border-dashed border-pine-200 md:block" />
+            {[
+              [CalendarCheck, "Book in one minute", "Pick your doctor, service and time online — or simply message us on WhatsApp."],
+              [MessageCircle, "Get confirmed", "We confirm your slot on your mobile within minutes during clinic hours."],
+              [BadgeCheck, "Walk straight in", "Arrive at your time and see the doctor. Reports and prescriptions arrive on WhatsApp."],
+            ].map(([Icon, t, s]: any, i) => (
+              <Reveal key={t} delay={i * 0.1} className="relative">
+                <div className="h-full rounded-[1.8rem] bg-white p-7 text-center shadow-soft ring-1 ring-pine-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-8">
+                  <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-full bg-pine-700 text-white shadow-glow">
+                    <Icon className="h-7 w-7" />
+                    <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-gold-400 font-serif text-xs font-bold text-pine-950 ring-2 ring-white">{i + 1}</span>
+                  </span>
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-pine-950">{t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-pine-950/60">{s}</p>
+                </div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* booking */}
-      <section id="book" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr]">
-          <Reveal>
-            <Badge variant="gold">Online Booking</Badge>
-            <h2 className="mt-4 font-serif text-3xl font-bold text-teal2-900 sm:text-4xl">Skip the waiting room. Book in one minute.</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Choose your doctor and time, and we confirm on your mobile. No long queues, no uncertainty —
-              arrive at your time and walk straight in.
-            </p>
-            <ul className="mt-6 space-y-3 text-sm">
-              {["Confirmation on WhatsApp within minutes", "Free reschedule up to 2 hours before", "Reports and prescriptions on WhatsApp"].map(t => (
-                <li key={t} className="flex items-center gap-2.5"><ShieldCheck className="h-5 w-5 shrink-0 text-teal2-600" /> {t}</li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Card className="border-teal2-100 shadow-2xl shadow-teal2-600/10">
-              <CardContent className="p-6 sm:p-8">
-                <h3 className="font-serif text-2xl font-bold text-teal2-900">Request an Appointment</h3>
-                <p className="mb-6 mt-1 text-sm text-muted-foreground">Fields marked * are required.</p>
-                <BookingForm />
-              </CardContent>
-            </Card>
-          </Reveal>
+      {/* doctors */}
+      <section id="doctors" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-20 sm:px-6 lg:py-28">
+        <SectionHead kicker="Our Doctors" title={<>Meet the specialists {em("behind your care")}</>}
+          sub="Qualified, experienced — and known for listening first, prescribing second." />
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {doctors.map((d, i) => (
+            <Reveal key={d.name} delay={i * 0.07}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-[1.8rem] bg-white shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+                <div className="relative overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={d.img} alt={d.name} loading="lazy"
+                    className="aspect-[4/3.6] w-full object-cover object-top transition duration-700 group-hover:scale-105" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-pine-950/35 via-transparent to-transparent opacity-80" />
+                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-pine-800 shadow-soft backdrop-blur">
+                    {d.specialty}
+                  </span>
+                  <span className="absolute bottom-4 right-4 flex items-center gap-1 rounded-full bg-pine-950/70 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
+                    <Star className="h-3.5 w-3.5 fill-gold-400 text-gold-400" /> {d.rating.toFixed(1)}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-serif text-xl font-semibold tracking-tight text-pine-950">{d.name}</h3>
+                  <p className="mt-0.5 text-sm font-medium text-pine-600">{d.degree} · {d.experience}</p>
+                  <p className="mt-3 flex items-center gap-1.5 text-[13px] text-pine-950/55">
+                    <Clock3 className="h-4 w-4 text-pine-500" /> {d.timing}
+                  </p>
+                  <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-pine-50 px-2.5 py-1 text-xs font-semibold text-pine-800">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Next slot · {d.nextSlot}
+                  </p>
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+                    <span className="leading-none">
+                      <span className="font-serif text-lg font-semibold text-pine-950">Rs {d.fee.toLocaleString()}</span>
+                      <span className="mt-1 block text-[11px] font-medium uppercase tracking-wider text-pine-950/40">consultation</span>
+                    </span>
+                    <BookButton doctor={d.name} label="Book" />
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* fees & timings */}
-      <section id="fees" className="scroll-mt-24 bg-teal2-900 py-16 text-white lg:py-24">
+      {/* booking */}
+      <section id="book" className="scroll-mt-28 px-4 pb-20 sm:px-6 lg:pb-28">
+        <Reveal className="mx-auto max-w-7xl">
+          <div className="grid overflow-hidden rounded-[2.2rem] bg-white shadow-lift ring-1 ring-pine-900/5 lg:grid-cols-[0.92fr_1.08fr]">
+            <div className="relative min-h-[20rem] lg:min-h-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1100&q=80"
+                alt="Doctor with a patient at ShifaCare Clinic" loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-pine-950/30 to-pine-950/10" />
+              <div className="relative flex h-full flex-col justify-end p-7 text-white sm:p-10">
+                <Badge variant="gold" className="w-fit border-white/20 bg-white/10 text-gold-300">Online Booking</Badge>
+                <h2 className="text-balance mt-4 font-serif text-3xl font-medium leading-tight sm:text-4xl">
+                  Skip the waiting room. <em className="italic text-pine-200">Book in one minute.</em>
+                </h2>
+                <ul className="mt-6 space-y-3 text-sm text-white/85">
+                  {["Confirmation on WhatsApp within minutes", "Free reschedule up to 2 hours before", "Reports & prescriptions on WhatsApp"].map(t => (
+                    <li key={t} className="flex items-center gap-2.5">
+                      <ShieldCheck className="h-5 w-5 shrink-0 text-pine-300" /> {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="p-7 sm:p-10">
+              <h3 className="font-serif text-2xl font-semibold tracking-tight text-pine-950">Request an appointment</h3>
+              <p className="mb-7 mt-1.5 text-sm text-pine-950/55">Fields marked * are required. We reply within minutes in clinic hours.</p>
+              <BookingForm />
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* stats + fees */}
+      <section id="fees" className="bg-mesh-dark scroll-mt-28 py-20 text-white lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <Badge variant="gold">Fees & Timings</Badge>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">Honest fees. Clear timings. No surprises.</h2>
-          </Reveal>
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <Reveal><StatsBand /></Reveal>
+          <div className="mt-20 grid items-start gap-12 lg:grid-cols-2">
             <Reveal>
-              <div className="overflow-hidden rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur">
-                {services.map(s => (
-                  <div key={s.name} className="flex items-center justify-between border-b border-white/10 px-6 py-4 last:border-0">
-                    <span className="font-medium">{s.name}</span>
-                    <span className="font-serif text-lg font-bold text-gold-400">{s.fee ? `Rs ${s.fee.toLocaleString()}` : "24/7"}</span>
+              <Badge variant="gold" className="border-white/15 bg-white/10 text-gold-300">Fees & Timings</Badge>
+              <h2 className="text-balance mt-5 font-serif text-4xl font-medium leading-[1.12] tracking-tight sm:text-[2.75rem]">
+                Honest fees. Clear timings. <em className="italic text-pine-300">No surprises.</em>
+              </h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-pine-100/75">
+                Every fee is told before treatment begins — the price you see here is the price you pay.
+              </p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                {[[Clock3, "Clinic hours", "Mon–Sat · 9 AM – 10 PM"], [Siren, "Emergency", "Open 24 hours, 7 days"],
+                  [Timer, "Average wait", "Under 10 minutes booked"], [Wallet, "Payments", "Cash · JazzCash · Easypaisa"]].map(([Icon, t, s]: any) => (
+                  <div key={t} className="rounded-3xl bg-white/[0.06] p-5 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/[0.09]">
+                    <Icon className="h-5 w-5 text-gold-300" />
+                    <h3 className="mt-3 font-semibold">{t}</h3>
+                    <p className="mt-0.5 text-sm text-pine-100/70">{s}</p>
                   </div>
                 ))}
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="grid h-full gap-5 sm:grid-cols-2">
-                {[[Clock3, "Clinic Hours", "Mon–Sat · 9 AM – 10 PM"], [Siren, "Emergency", "Open 24 hours, 7 days"], [Timer, "Avg. Wait", "Under 10 minutes with booking"], [Wallet, "Payments", "Cash · JazzCash · Easypaisa"]].map(([Icon, t, s]: any) => (
-                  <div key={t} className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 backdrop-blur">
-                    <Icon className="h-6 w-6 text-gold-400" />
-                    <h3 className="mt-3 font-serif text-lg font-bold">{t}</h3>
-                    <p className="mt-1 text-sm text-teal2-100/80">{s}</p>
-                  </div>
-                ))}
+              <div className="overflow-hidden rounded-[1.8rem] bg-white/[0.06] ring-1 ring-white/10 backdrop-blur">
+                {services.map(s => {
+                  const Icon = icons[s.icon];
+                  return (
+                    <div key={s.name} className="flex items-center gap-4 border-b border-white/[0.07] px-6 py-4 transition last:border-0 hover:bg-white/[0.04] sm:px-7">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-pine-200">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="flex-1 font-medium">{s.name}</span>
+                      <span className="font-serif text-lg font-semibold text-gold-300">
+                        {s.fee ? `Rs ${s.fee.toLocaleString()}` : "24/7"}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
+              <p className="mt-4 text-center text-xs text-pine-100/50">Lab tests from Rs 300 · Home sample collection available in the city</p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* why + reviews */}
-      <section id="reviews" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
-        <SectionHead kicker="Patient Reviews" title="Loved by the community we serve" />
-        <Reveal className="mt-10"><Testimonials /></Reveal>
+      {/* reviews */}
+      <section id="reviews" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-20 sm:px-6 lg:py-28">
+        <SectionHead kicker="Patient Reviews" title={<>Loved by the community {em("we serve")}</>} />
+        <Reveal className="mt-12"><Testimonials /></Reveal>
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[[HeartPulse, "Doctors Who Listen", "Your problem is heard fully before any medicine is prescribed."],
-            [ShieldCheck, "Sterile & Safe", "Autoclaved instruments and a spotless, calm environment."],
-            [Timer, "No Long Waits", "Booked patients are seen at their time — every time."],
-            [Wallet, "Fair, Open Pricing", "Every fee is told before treatment begins."]].map(([Icon, t, s]: any, i) => (
+          {[[HeartPulse, "Doctors who listen", "Your problem is heard fully before any medicine is prescribed."],
+            [ShieldCheck, "Sterile & safe", "Autoclaved instruments and a spotless, calm environment."],
+            [Timer, "No long waits", "Booked patients are seen at their time — every time."],
+            [Wallet, "Fair, open pricing", "Every fee is told before treatment begins."]].map(([Icon, t, s]: any, i) => (
             <Reveal key={t} delay={i * 0.06}>
-              <Card className="h-full text-center transition hover:-translate-y-1 hover:shadow-lg">
-                <CardContent className="p-6">
-                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-gold-500/15 text-gold-600"><Icon className="h-6 w-6" /></span>
-                  <h3 className="mt-4 font-serif text-lg font-bold text-teal2-900">{t}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{s}</p>
-                </CardContent>
-              </Card>
+              <div className="group h-full rounded-[1.8rem] bg-mint-50 p-7 ring-1 ring-pine-900/5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lift">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-pine-700 shadow-soft transition group-hover:bg-pine-700 group-hover:text-white">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-5 font-serif text-lg font-semibold text-pine-950">{t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-pine-950/60">{s}</p>
+              </div>
             </Reveal>
           ))}
         </div>
       </section>
 
       {/* faq */}
-      <section id="faq" className="scroll-mt-24 bg-gradient-to-b from-teal2-50 to-white py-16 lg:py-24">
+      <section id="faq" className="scroll-mt-28 bg-gradient-to-b from-mint-50 to-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHead kicker="FAQ" title="Questions, answered" />
-          <Reveal className="mt-10"><Faq /></Reveal>
+          <SectionHead kicker="FAQ" title={<>Questions, {em("answered")}</>}
+            sub="Anything else on your mind? Message us on WhatsApp — a real person replies." />
+          <Reveal className="mt-12"><Faq /></Reveal>
         </div>
       </section>
 
-      {/* contact */}
-      <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:py-24">
-        <SectionHead kicker="Contact" title="Find us easily, reach us instantly" />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {[[MapPin, "Visit Us", "Main Boulevard, Model Town, Pakistan (demo address)"],
+      {/* contact + CTA */}
+      <section id="contact" className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-24 pt-4 sm:px-6 lg:pb-32">
+        <div className="grid gap-5 md:grid-cols-3">
+          {[[MapPin, "Visit us", "Main Boulevard, Model Town, Pakistan (demo address)"],
             [Phone, "Call / WhatsApp", "0332 9247214"],
             [Mail, "Email", "care@shifacare.example"]].map(([Icon, t, s]: any, i) => (
             <Reveal key={t} delay={i * 0.07}>
-              <Card className="h-full text-center transition hover:-translate-y-1 hover:shadow-lg">
-                <CardContent className="p-6">
-                  <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-teal2-50 text-teal2-700"><Icon className="h-6 w-6" /></span>
-                  <h3 className="mt-4 font-serif text-lg font-bold text-teal2-900">{t}</h3>
-                  <p className="mt-1.5 text-sm text-muted-foreground">{s}</p>
-                </CardContent>
-              </Card>
+              <div className="flex h-full items-start gap-4 rounded-[1.8rem] bg-white p-7 shadow-soft ring-1 ring-pine-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-pine-50 text-pine-700"><Icon className="h-6 w-6" /></span>
+                <span>
+                  <h3 className="font-serif text-lg font-semibold text-pine-950">{t}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-pine-950/60">{s}</p>
+                </span>
+              </div>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-10">
-          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal2-700 to-teal2-900 px-6 py-12 text-center text-white shadow-2xl shadow-teal2-900/25 sm:px-12">
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl">Your health can't wait. Neither should you.</h2>
-            <p className="mx-auto mt-3 max-w-xl text-teal2-100/85">Book your appointment now — same-day slots are available.</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <BookButton variant="gold" label="Book Appointment" />
-              <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">
-                <Button variant="whatsapp" size="lg">WhatsApp Us <ArrowRight /></Button>
-              </a>
-              <a href="https://www.google.com/maps/search/?api=1&query=clinic+near+me" target="_blank" rel="noreferrer">
-                <Button variant="outline" size="lg" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                  <Navigation /> Get Directions
-                </Button>
-              </a>
+
+        <Reveal className="mt-6">
+          <div className="bg-mesh-dark relative overflow-hidden rounded-[2.2rem] px-6 py-14 text-center text-white shadow-lift sm:px-12 lg:py-16">
+            <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
+            <div className="relative">
+              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-300">Same-day slots available</p>
+              <h2 className="text-balance mx-auto mt-4 max-w-2xl font-serif text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl">
+                Your health can’t wait. <em className="italic text-pine-300">Neither should you.</em>
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-lg text-pine-100/80">
+                Book your appointment now — confirmation arrives on your mobile within minutes.
+              </p>
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
+                <BookButton variant="gold" label="Book Appointment" className="h-[52px] px-8 text-base" />
+                <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer">
+                  <Button variant="whatsapp" size="lg"><MessageCircle /> WhatsApp Us</Button>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=clinic+near+me" target="_blank" rel="noreferrer">
+                  <Button variant="outline" size="lg" className="border-white/30 bg-white/5 text-white backdrop-blur hover:bg-white/10 hover:text-white">
+                    <Navigation /> Get Directions
+                  </Button>
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>

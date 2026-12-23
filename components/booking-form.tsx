@@ -22,7 +22,7 @@ export function BookingForm() {
   useEffect(() => {
     const on = (e: Event) => {
       const d = (e as CustomEvent).detail || {};
-      setForm(f => ({ ...f, ...(d.doctor ? { doctor: d.doctor } : {}), ...(d.service ? { service: d.service } : {}) }));
+      setForm(f => ({ ...f, ...(d.doctor ? { doctor: d.doctor } : {}), ...(d.service ? { service: d.service } : {}), ...(d.date ? { date: d.date } : {}) }));
     };
     window.addEventListener("shifacare:book", on);
     return () => window.removeEventListener("shifacare:book", on);
@@ -90,7 +90,7 @@ export function BookingForm() {
           <Textarea id="message" placeholder="Briefly describe the problem…" value={form.message} onChange={set("message")} />
         </div>
         {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 sm:col-span-2">{error}</p>}
-        <Button type="submit" variant="gold" size="lg" disabled={saving} className="sm:col-span-2">
+        <Button type="submit" size="lg" disabled={saving} className="h-12 shadow-glow sm:col-span-2">
           {saving ? <Loader2 className="animate-spin" /> : <CalendarCheck />}
           {saving ? "Booking…" : "Request Appointment"}
         </Button>

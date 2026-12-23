@@ -1,28 +1,40 @@
 "use client";
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { faqs } from "@/lib/data";
 import { cn } from "@/lib/utils";
+
 export function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <div className="mx-auto max-w-3xl space-y-3">
-      {faqs.map((f, i) => (
-        <div key={f.q} className="overflow-hidden rounded-2xl border bg-white shadow-sm">
-          <button className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold" onClick={() => setOpen(open === i ? -1 : i)}>
-            {f.q}
-            <ChevronDown className={cn("h-5 w-5 shrink-0 text-teal2-600 transition-transform", open === i && "rotate-180")} />
-          </button>
-          <AnimatePresence initial={false}>
-            {open === i && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-                <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
+    <div className="mx-auto max-w-3xl space-y-3.5">
+      {faqs.map((f, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={f.q} className={cn(
+            "overflow-hidden rounded-[1.4rem] bg-white ring-1 transition-all duration-300",
+            isOpen ? "shadow-lift ring-pine-200" : "shadow-soft ring-pine-900/5 hover:ring-pine-200")}>
+            <button aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)}
+              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+              <span className="font-serif text-lg font-semibold tracking-tight text-pine-950">{f.q}</span>
+              <span className={cn(
+                "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-300",
+                isOpen ? "rotate-45 bg-pine-700 text-white" : "bg-pine-50 text-pine-700")}>
+                <Plus className="h-5 w-5" />
+              </span>
+            </button>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+                  <p className="px-6 pb-6 leading-relaxed text-pine-950/65">{f.a}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
     </div>
   );
 }
