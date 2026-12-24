@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarCheck, Star, ShieldCheck, Siren, Search, Stethoscope, CalendarDays, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { doctors, services } from "@/lib/data";
+import { useSiteData } from "@/lib/store";
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 },
@@ -18,9 +18,17 @@ const avatars = [
 ];
 
 function QuickBook() {
+  const data = useSiteData();
+  const doctors = data.doctors.filter(d => d.available);
+  const services = data.services.filter(s => s.available);
   const today = new Date().toISOString().slice(0, 10);
-  const [doctor, setDoctor] = useState(doctors[0].name);
-  const [service, setService] = useState(services[0].name);
+  const [doctor, setDoctor] = useState("");
+  const [service, setService] = useState("");
+  useEffect(() => {
+    if (doctors.length && !doctors.some(d => d.name === doctor)) setDoctor(doctors[0].name);
+    if (services.length && !services.some(s => s.name === service)) setService(services[0].name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
   const [date, setDate] = useState(today);
   const field = "w-full appearance-none bg-transparent text-sm font-semibold text-pine-950 outline-none";
   const wrap = "relative flex-1 px-4 py-3 sm:px-5";
@@ -36,7 +44,7 @@ function QuickBook() {
       <label className={wrap}>
         <span className={label}><Stethoscope className="mr-1 inline h-3 w-3" />Doctor</span>
         <select aria-label="Doctor" value={doctor} onChange={e => setDoctor(e.target.value)} className={field}>
-          {doctors.map(d => <option key={d.name} value={d.name}>{d.name}</option>)}
+          {doctors.map(d => <option key={d.id} value={d.name}>{d.name}</option>)}
         </select>
         <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-pine-400" />
       </label>
@@ -44,7 +52,7 @@ function QuickBook() {
       <label className={wrap}>
         <span className={label}><Search className="mr-1 inline h-3 w-3" />Service</span>
         <select aria-label="Service" value={service} onChange={e => setService(e.target.value)} className={field}>
-          {services.map(s => <option key={s.name} value={s.name}>{s.name}</option>)}
+          {services.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
         </select>
         <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-pine-400" />
       </label>
@@ -61,6 +69,11 @@ function QuickBook() {
 }
 
 export function Hero() {
+  const { settings, doctors } = useSiteData();
+  const headline = settings.heroHeadline.trim();
+  const lastWord = headline.split(/\s+/).pop() || "";
+  const headlineStart = headline.slice(0, headline.length - lastWord.length);
+  const firstDoctor = doctors.find(d => d.available);
   return (
     <section className="relative overflow-hidden bg-mesh">
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
@@ -77,13 +90,12 @@ export function Hero() {
           </motion.div>
 
           <motion.h1 {...fade(0.08)} className="text-balance mt-6 font-serif text-[2.75rem] font-medium leading-[1.04] tracking-tight text-pine-950 sm:text-6xl lg:text-[4.4rem]">
-            Good health begins with a doctor who{" "}
-            <em className="font-medium italic text-pine-600">listens.</em>
+            {headlineStart}
+            <em className="font-medium italic text-pine-600">{lastWord}</em>
           </motion.h1>
 
           <motion.p {...fade(0.16)} className="mt-6 max-w-xl text-lg leading-relaxed text-pine-950/65">
-            Complete care for the whole family — experienced specialists, honest fees told
-            upfront, and appointments confirmed on your mobile in minutes.
+            {settings.heroSubtext}
           </motion.p>
 
           <QuickBook />
@@ -114,7 +126,7 @@ export function Hero() {
           <div aria-hidden className="absolute -inset-4 rounded-[2.6rem] bg-gradient-to-br from-pine-200/60 via-transparent to-gold-300/30 blur-xl" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=80"
-            alt="Doctor consulting a patient at ShifaCare Clinic"
+            alt={`Doctor consulting a patient at ${settings.clinicName}`}
             className="relative aspect-[4/3.4] w-full rounded-[2.2rem] object-cover shadow-lift ring-1 ring-pine-900/10 sm:aspect-[4/3]" />
           <div aria-hidden className="absolute inset-0 rounded-[2.2rem] bg-gradient-to-t from-pine-950/25 via-transparent to-transparent" />
 
@@ -122,7 +134,7 @@ export function Hero() {
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-pine-100 text-pine-700"><CalendarCheck className="h-5 w-5" /></span>
             <span className="text-sm leading-tight">
               <b className="block text-pine-950">Next available</b>
-              <span className="text-pine-950/60">Today · 11:30 AM</span>
+              <span className="text-pine-950/60">{firstDoctor ? firstDoctor.nextSlot : "Same-day slots"}</span>
             </span>
           </div>
 

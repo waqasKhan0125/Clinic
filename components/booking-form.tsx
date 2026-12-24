@@ -7,12 +7,24 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { doctors, services, timeSlots, WHATSAPP } from "@/lib/data";
+import { timeSlots } from "@/lib/data";
+import { useSiteData } from "@/lib/store";
 import { saveAppointment, isSupabaseConfigured } from "@/lib/supabase";
 
 export function BookingForm() {
+  const data = useSiteData();
+  const doctors = data.doctors.filter(d => d.available);
+  const services = data.services.filter(s => s.available);
   const today = new Date().toISOString().slice(0, 10);
-  const [form, setForm] = useState({ name: "", phone: "", doctor: doctors[0].name, service: services[0].name, date: today, time: timeSlots[0], message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", doctor: "", service: "", date: today, time: timeSlots[0], message: "" });
+  useEffect(() => {
+    setForm(f => ({
+      ...f,
+      doctor: doctors.some(d => d.name === f.doctor) ? f.doctor : (doctors[0]?.name || ""),
+      service: services.some(s => s.name === f.service) ? f.service : (services[0]?.name || ""),
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
@@ -66,13 +78,13 @@ export function BookingForm() {
         <div className="space-y-1.5">
           <Label htmlFor="doctor">Doctor</Label>
           <Select id="doctor" value={form.doctor} onChange={set("doctor")}>
-            {doctors.map(d => <option key={d.name} value={d.name}>{d.name} — {d.specialty}</option>)}
+            {doctors.map(d => <option key={d.id} value={d.name}>{d.name} — {d.specialty}</option>)}
           </Select>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="service">Service</Label>
           <Select id="service" value={form.service} onChange={set("service")}>
-            {services.map(s => <option key={s.name} value={s.name}>{s.name}{s.fee ? ` — Rs ${s.fee.toLocaleString()}` : ""}</option>)}
+            {services.map(s => <option key={s.id} value={s.name}>{s.name}{s.fee ? ` — Rs ${s.fee.toLocaleString()}` : ""}</option>)}
           </Select>
         </div>
         <div className="space-y-1.5">
@@ -113,7 +125,7 @@ export function BookingForm() {
             {" "}Tap below to also send it to the clinic on WhatsApp for instant confirmation.
           </DialogDescription>
           <div className="mt-6 grid gap-2">
-            <Button variant="whatsapp" size="lg" onClick={() => window.open(`https://wa.me/${WHATSAPP}?text=${waText}`, "_blank")}>
+            <Button variant="whatsapp" size="lg" onClick={() => window.open(`https://wa.me/${data.settings.whatsapp.replace(/\D/g, "")}?text=${waText}`, "_blank")}>
               <MessageCircle /> Send on WhatsApp
             </Button>
             <Button variant="outline" onClick={() => setDone(false)}>Done</Button>

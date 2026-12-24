@@ -1,5 +1,7 @@
+"use client";
 import {
   Stethoscope, Sparkles, Baby, HeartPulse, FlaskConical, Siren, Star, Clock3,
+  Activity, ShieldCheck as ShieldIcon, Syringe, ScanLine, Pill, Eye, Bone, Brain, Ear, Thermometer,
   MapPin, Phone, Mail, Navigation, ShieldCheck, Timer, Wallet, ArrowRight,
   CalendarCheck, MessageCircle, BadgeCheck, Plus,
 } from "lucide-react";
@@ -12,10 +14,14 @@ import { Testimonials } from "@/components/testimonials";
 import { StatsBand } from "@/components/stats-band";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { services, doctors, specialties, WHATSAPP } from "@/lib/data";
+import { specialties } from "@/lib/data";
+import { useSiteData } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-const icons: Record<string, any> = { Stethoscope, Sparkles, Baby, HeartPulse, FlaskConical, Siren };
+const icons: Record<string, any> = {
+  Stethoscope, Sparkles, Baby, HeartPulse, FlaskConical, Siren,
+  Activity, ShieldCheck: ShieldIcon, Syringe, ScanLine, Pill, Eye, Bone, Brain, Ear, Thermometer,
+};
 
 function SectionHead({ kicker, title, sub, dark = false }: {
   kicker: string; title: React.ReactNode; sub?: string; dark?: boolean;
@@ -33,6 +39,11 @@ function SectionHead({ kicker, title, sub, dark = false }: {
 const em = (t: string) => <em className="font-medium italic text-pine-600">{t}</em>;
 
 export default function Home() {
+  const data = useSiteData();
+  const { settings } = data;
+  const services = data.services.filter(s => s.available);
+  const doctors = data.doctors.filter(d => d.available);
+  const WHATSAPP = settings.whatsapp.replace(/\D/g, "");
   return (
     <>
       <Hero />
@@ -54,11 +65,11 @@ export default function Home() {
           sub="One clinic for every member of your family — from babies to grandparents, with fees told upfront." />
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => {
-            const Icon = icons[s.icon];
+            const Icon = icons[s.icon] || Stethoscope;
             const featured = i === 0;
             const wide = i === 4;
             return (
-              <Reveal key={s.name} delay={(i % 4) * 0.07}
+              <Reveal key={s.id} delay={(i % 4) * 0.07}
                 className={cn(featured && "md:col-span-2 lg:row-span-2", wide && "md:col-span-2")}>
                 <article className={cn(
                   "group relative flex h-full flex-col overflow-hidden rounded-[1.8rem] bg-white shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift",
@@ -144,7 +155,7 @@ export default function Home() {
           sub="Qualified, experienced — and known for listening first, prescribing second." />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {doctors.map((d, i) => (
-            <Reveal key={d.name} delay={i * 0.07}>
+            <Reveal key={d.id} delay={i * 0.07}>
               <article className="group flex h-full flex-col overflow-hidden rounded-[1.8rem] bg-white shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
                 <div className="relative overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -188,7 +199,7 @@ export default function Home() {
             <div className="relative min-h-[20rem] lg:min-h-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1100&q=80"
-                alt="Doctor with a patient at ShifaCare Clinic" loading="lazy"
+                alt={`Doctor with a patient at ${settings.clinicName}`} loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-pine-950/85 via-pine-950/30 to-pine-950/10" />
               <div className="relative flex h-full flex-col justify-end p-7 text-white sm:p-10">
@@ -228,7 +239,7 @@ export default function Home() {
                 Every fee is told before treatment begins — the price you see here is the price you pay.
               </p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                {[[Clock3, "Clinic hours", "Mon–Sat · 9 AM – 10 PM"], [Siren, "Emergency", "Open 24 hours, 7 days"],
+                {[[Clock3, "Clinic hours", settings.timings], [Siren, "Emergency", settings.emergencyText],
                   [Timer, "Average wait", "Under 10 minutes booked"], [Wallet, "Payments", "Cash · JazzCash · Easypaisa"]].map(([Icon, t, s]: any) => (
                   <div key={t} className="rounded-3xl bg-white/[0.06] p-5 ring-1 ring-white/10 backdrop-blur transition hover:bg-white/[0.09]">
                     <Icon className="h-5 w-5 text-gold-300" />
@@ -241,9 +252,9 @@ export default function Home() {
             <Reveal delay={0.1}>
               <div className="overflow-hidden rounded-[1.8rem] bg-white/[0.06] ring-1 ring-white/10 backdrop-blur">
                 {services.map(s => {
-                  const Icon = icons[s.icon];
+                  const Icon = icons[s.icon] || Stethoscope;
                   return (
-                    <div key={s.name} className="flex items-center gap-4 border-b border-white/[0.07] px-6 py-4 transition last:border-0 hover:bg-white/[0.04] sm:px-7">
+                    <div key={s.id} className="flex items-center gap-4 border-b border-white/[0.07] px-6 py-4 transition last:border-0 hover:bg-white/[0.04] sm:px-7">
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-pine-200">
                         <Icon className="h-5 w-5" />
                       </span>
@@ -295,9 +306,9 @@ export default function Home() {
       {/* contact + CTA */}
       <section id="contact" className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-24 pt-4 sm:px-6 lg:pb-32">
         <div className="grid gap-5 md:grid-cols-3">
-          {[[MapPin, "Visit us", "Main Boulevard, Model Town, Pakistan (demo address)"],
-            [Phone, "Call / WhatsApp", "0332 9247214"],
-            [Mail, "Email", "care@shifacare.example"]].map(([Icon, t, s]: any, i) => (
+          {[[MapPin, "Visit us", settings.address],
+            [Phone, "Call / WhatsApp", settings.phone],
+            [Mail, "Email", settings.email]].map(([Icon, t, s]: any, i) => (
             <Reveal key={t} delay={i * 0.07}>
               <div className="flex h-full items-start gap-4 rounded-[1.8rem] bg-white p-7 shadow-soft ring-1 ring-pine-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-pine-50 text-pine-700"><Icon className="h-6 w-6" /></span>

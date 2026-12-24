@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import { WhatsAppFloat } from "@/components/whatsapp-float";
-import { MobileBookBar } from "@/components/mobile-book-bar";
+import { SiteChrome } from "@/components/site-chrome";
 
 // Fonts are loaded via Google Fonts <link> tags instead of next/font.
 // next/font self-hosts binary .woff2 files into the static export, and the
@@ -28,12 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-sans">
-        <div className="bg-pine-950 text-center text-[10px] font-semibold tracking-[0.22em] text-gold-300 py-1.5">DEMO WEBSITE — CUSTOMISED FOR YOUR CLINIC</div>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppFloat />
-        <MobileBookBar />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

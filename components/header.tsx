@@ -5,10 +5,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { HeartPulse, Menu, X, CalendarCheck, Phone, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useSiteData } from "@/lib/store";
 
 const links = [["Services","/#services"],["Doctors","/#doctors"],["How it works","/#how"],["Fees","/#fees"],["Reviews","/#reviews"],["FAQ","/#faq"]];
 
 export function Header() {
+  const { settings } = useSiteData();
+  const nameParts = settings.clinicName.trim().split(/\s+/);
+  const brandMain = nameParts[0] || "ShifaCare";
+  const brandSub = nameParts.slice(1).join(" ") || "Clinic";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -28,8 +33,8 @@ export function Header() {
             <HeartPulse className="h-5 w-5" />
           </span>
           <span className="leading-none">
-            <span className="block font-serif text-[19px] font-semibold tracking-tight text-pine-950">ShifaCare</span>
-            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.28em] text-pine-600">Clinic</span>
+            <span className="block font-serif text-[19px] font-semibold tracking-tight text-pine-950">{brandMain}</span>
+            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.28em] text-pine-600">{brandSub}</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
@@ -38,9 +43,9 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <a href="tel:+923329247214" className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-pine-900 transition hover:bg-pine-50 xl:flex">
+          <a href={`tel:+${settings.whatsapp.replace(/\D/g, "")}`} className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-pine-900 transition hover:bg-pine-50 xl:flex">
             <span className="grid h-7 w-7 place-items-center rounded-full bg-pine-100 text-pine-700"><Phone className="h-3.5 w-3.5" /></span>
-            0332 9247214
+            {settings.phone}
           </a>
           <Button className="hidden shadow-glow sm:inline-flex" onClick={book}>
             <CalendarCheck /> Book Appointment

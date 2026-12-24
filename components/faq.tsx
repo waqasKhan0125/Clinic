@@ -2,17 +2,18 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { faqs } from "@/lib/data";
+import { useSiteData } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
+  const { faqs } = useSiteData();
   const [open, setOpen] = useState(0);
   return (
     <div className="mx-auto max-w-3xl space-y-3.5">
       {faqs.map((f, i) => {
         const isOpen = open === i;
         return (
-          <div key={f.q} className={cn(
+          <div key={f.id} className={cn(
             "overflow-hidden rounded-[1.4rem] bg-white ring-1 transition-all duration-300",
             isOpen ? "shadow-lift ring-pine-200" : "shadow-soft ring-pine-900/5 hover:ring-pine-200")}>
             <button aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)}

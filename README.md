@@ -44,12 +44,31 @@ Open http://localhost:3000 — the site works immediately in **demo mode**
    (and optionally `NEXT_PUBLIC_WHATSAPP_NUMBER`).
 4. Click **Deploy**. Every future GitHub push redeploys automatically.
 
-## Admin panel
+## Admin panel — complete website management
 
 - URL: `/admin`
 - Demo password: `clinic123` (change `DEMO_PASSWORD` in `app/admin/page.tsx`)
-- For a real client, protect it properly with **Supabase Auth** and tighten
-  the Row Level Security policy — instructions are inside `supabase/schema.sql`.
+- **Dashboard:** appointment stats, last-7-days chart, most-booked services
+- **Doctors:** add / edit / delete / hide / reorder, photo URL or upload,
+  fee, timings, rating, availability
+- **Services:** add / edit / delete / hide / reorder, fee, description, icon, photo
+- **Appointments:** search, status filter, pending → confirmed → completed /
+  cancelled, WhatsApp the patient, delete
+- **Reviews & FAQ:** full add / edit / delete / reorder
+- **Website Settings:** clinic name, tagline, homepage headline, phone,
+  WhatsApp number, email, address, timings — plus **Export / Import JSON**
+  and **Reset to defaults**
+
+### Honest limitation until Supabase is connected
+
+Admin edits currently save in **that browser's localStorage** and the public
+site on the same device updates instantly. Other visitors still see the
+default content. To publish for everyone: connect Supabase (above), or
+export the JSON from Website Settings and give it to the developer.
+The data shape (`lib/store.ts`) is already database-ready, so switching
+storage to Supabase tables later is a small change. For a real client,
+protect `/admin` with **Supabase Auth** instead of the demo password and
+tighten the Row Level Security policy — see `supabase/schema.sql`.
 
 ## Customise for a client
 

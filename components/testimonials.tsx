@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import { Star, Quote, ArrowLeft, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { testimonials } from "@/lib/data";
+import { useSiteData } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export function Testimonials() {
+  const { reviews: testimonials } = useSiteData();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -13,7 +14,8 @@ export function Testimonials() {
     const t = setInterval(() => setI(v => (v + 1) % testimonials.length), 5500);
     return () => clearInterval(t);
   }, [paused]);
-  const t = testimonials[i];
+  const t = testimonials[Math.min(i, testimonials.length - 1)] || testimonials[0];
+  if (!t) return null;
   const initials = t.name.split(" ").map(w => w[0]).slice(0, 2).join("");
   return (
     <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2.2rem] bg-mint-50 px-6 py-12 text-center ring-1 ring-pine-900/5 sm:px-14"

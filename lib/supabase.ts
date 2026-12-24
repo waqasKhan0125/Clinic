@@ -61,3 +61,35 @@ export async function fetchAppointments(): Promise<{ mode: "supabase" | "demo"; 
   }
   return { mode: "demo", data: loadLocal() };
 }
+
+export function saveLocalList(list: Appointment[]) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch { /* ignore */ }
+}
+
+/** Admin: change appointment status (Supabase when connected, else local). */
+export async function updateAppointmentStatus(
+  id: string, status: string,
+): Promise<{ mode: "supabase" | "demo"; error?: string }> {
+  const supabase = getSupabase();
+  if (supabase) {
+    const { error } = await supabase.from("appointments").update({ status }).eq("id", id);
+    if (!error) return { mode: "supabase" };
+    return { mode: "demo", error: error.message };
+  }
+  saveLocalList(loadLocal().map(a => (a.id === id ? { ...a, status } : a)));
+  return { mode: "demo" };
+}
+
+/** Admin: delete an appointment (Supabase when connected, else local). */
+export async function deleteAppointment(
+  id: string,
+): Promise<{ mode: "supabase" | "demo"; error?: string }> {
+  const supabase = getSupabase();
+  if (supabase) {
+    const { error } = await supabase.from("appointments").delete().eq("id", id);
+    if (!error) return { mode: "supabase" };
+    return { mode: "demo", error: error.message };
+  }
+  saveLocalList(loadLocal().filter(a => a.id !== id));
+  return { mode: "demo" };
+}
