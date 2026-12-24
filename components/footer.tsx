@@ -13,8 +13,9 @@ export function Footer() {
     ["Services", services.filter(s => s.available).slice(0, 6).map(s => [s.name, "/#services"] as [string, string])],
   ];
   return (
-    <footer className="bg-pine-950 text-pine-50">
-      <div className="mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pb-10 lg:pt-20">
+    <footer className="bg-mesh-dark relative overflow-hidden text-pine-50">
+      <div aria-hidden className="bg-dots-light pointer-events-none absolute right-0 top-0 h-56 w-72 opacity-50 [mask-image:radial-gradient(70%_70%_at_80%_10%,black,transparent)]" />
+      <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pb-10 lg:pt-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-2.5">
@@ -40,7 +41,7 @@ export function Footer() {
               <h4 className="text-[11px] font-bold uppercase tracking-[0.22em] text-pine-300">{title}</h4>
               <ul className="mt-5 space-y-3 text-[15px] text-pine-100/80">
                 {links.map(([l, h]) => (
-                  <li key={l}><Link href={h} className="transition hover:text-white">{l}</Link></li>
+                  <li key={l}><Link href={h} className="inline-block transition duration-200 hover:translate-x-1 hover:text-gold-300">{l}</Link></li>
                 ))}
               </ul>
             </nav>

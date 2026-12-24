@@ -18,7 +18,7 @@ export function Testimonials() {
   if (!t) return null;
   const initials = t.name.split(" ").map(w => w[0]).slice(0, 2).join("");
   return (
-    <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2.2rem] bg-mint-50 px-6 py-12 text-center ring-1 ring-pine-900/5 sm:px-14"
+    <div className="ring-gradient relative mx-auto max-w-4xl overflow-hidden rounded-[2.2rem] bg-gradient-to-br from-mint-50 via-white to-pine-50 px-6 py-12 text-center shadow-soft ring-1 ring-pine-900/5 sm:px-14"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <Quote aria-hidden className="absolute -top-4 left-6 h-28 w-28 rotate-180 text-pine-100" />
       <div className="relative min-h-[210px] sm:min-h-[190px]">
@@ -34,7 +34,7 @@ export function Testimonials() {
               “{t.text}”
             </blockquote>
             <figcaption className="mt-6 flex items-center justify-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-pine-700 font-serif text-sm font-semibold text-white">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-pine-500 to-pine-800 font-serif text-sm font-semibold text-white shadow-glow ring-2 ring-white">
                 {initials}
               </span>
               <span className="text-left leading-tight">

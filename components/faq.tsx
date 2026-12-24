@@ -18,7 +18,10 @@ export function Faq() {
             isOpen ? "shadow-lift ring-pine-200" : "shadow-soft ring-pine-900/5 hover:ring-pine-200")}>
             <button aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)}
               className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
-              <span className="font-serif text-lg font-semibold tracking-tight text-pine-950">{f.q}</span>
+              <span className="flex items-baseline gap-3">
+                <span aria-hidden className="font-serif text-sm font-bold text-gold-600">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-lg font-semibold tracking-tight text-pine-950">{f.q}</span>
+              </span>
               <span className={cn(
                 "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-all duration-300",
                 isOpen ? "rotate-45 bg-pine-700 text-white" : "bg-pine-50 text-pine-700")}>

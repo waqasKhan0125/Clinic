@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { CalendarCheck, Star, ShieldCheck, Siren, Search, Stethoscope, CalendarDays, ChevronDown } from "lucide-react";
+import { CalendarCheck, Star, ShieldCheck, Siren, Search, Stethoscope, CalendarDays, ChevronDown, Award, Users, HeartPulse } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteData } from "@/lib/store";
 
@@ -40,7 +40,7 @@ function QuickBook() {
         window.dispatchEvent(new CustomEvent("shifacare:book", { detail: { doctor, service, date } }));
         document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
       }}
-      className="mt-9 flex flex-col gap-1 rounded-[1.6rem] bg-white p-2 shadow-lift ring-1 ring-pine-900/5 sm:flex-row sm:items-center sm:rounded-full">
+      className="glass mt-9 flex flex-col gap-1 rounded-[1.6rem] p-2 ring-1 ring-white sm:flex-row sm:items-center sm:rounded-full">
       <label className={wrap}>
         <span className={label}><Stethoscope className="mr-1 inline h-3 w-3" />Doctor</span>
         <select aria-label="Doctor" value={doctor} onChange={e => setDoctor(e.target.value)} className={field}>
@@ -77,6 +77,9 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-mesh">
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+      <div aria-hidden className="animate-blob pointer-events-none absolute -top-32 right-[8%] h-96 w-96 rounded-full bg-pine-300/35 blur-3xl" />
+      <div aria-hidden className="animate-blob-slow pointer-events-none absolute -left-32 top-1/3 h-80 w-80 rounded-full bg-gold-300/30 blur-3xl" />
+      <div aria-hidden className="bg-dots pointer-events-none absolute right-6 top-24 hidden h-40 w-56 opacity-60 lg:block" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-16">
         <div>
           <motion.div {...fade(0)}>
@@ -89,9 +92,9 @@ export function Hero() {
             </span>
           </motion.div>
 
-          <motion.h1 {...fade(0.08)} className="text-balance mt-6 font-serif text-[2.75rem] font-medium leading-[1.04] tracking-tight text-pine-950 sm:text-6xl lg:text-[4.4rem]">
+          <motion.h1 {...fade(0.08)} className="text-balance mt-6 font-serif text-[2.9rem] font-medium leading-[1.02] tracking-tight text-pine-950 sm:text-6xl lg:text-[4.9rem]">
             {headlineStart}
-            <em className="font-medium italic text-pine-600">{lastWord}</em>
+            <em className="text-gradient font-medium italic">{lastWord}</em>
           </motion.h1>
 
           <motion.p {...fade(0.16)} className="mt-6 max-w-xl text-lg leading-relaxed text-pine-950/65">
@@ -119,6 +122,14 @@ export function Hero() {
               <ShieldCheck className="h-5 w-5 text-pine-600" /> No hidden charges, ever
             </span>
           </motion.div>
+
+          <motion.ul {...fade(0.54)} className="mt-8 flex flex-wrap gap-2.5">
+            {[[Award, "Best Community Clinic 2025"], [Users, "25,000+ happy patients"], [HeartPulse, "Same-day lab reports"]].map(([Icon, t]: any) => (
+              <li key={t} className="glass flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold text-pine-900 ring-1 ring-white">
+                <Icon className="h-4 w-4 text-gold-600" /> {t}
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
         <motion.div initial={{ opacity: 0, scale: 0.97, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -129,8 +140,15 @@ export function Hero() {
             alt={`Doctor consulting a patient at ${settings.clinicName}`}
             className="relative aspect-[4/3.4] w-full rounded-[2.2rem] object-cover shadow-lift ring-1 ring-pine-900/10 sm:aspect-[4/3]" />
           <div aria-hidden className="absolute inset-0 rounded-[2.2rem] bg-gradient-to-t from-pine-950/25 via-transparent to-transparent" />
+          {/* collage inset */}
+          <motion.img initial={{ opacity: 0, y: 24, rotate: -4 }} animate={{ opacity: 1, y: 0, rotate: -3 }}
+            transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=500&q=80"
+            alt="" aria-hidden loading="lazy"
+            className="absolute -bottom-6 -left-3 hidden w-36 rounded-3xl border-4 border-white object-cover shadow-lift sm:block lg:-left-10 lg:w-44" />
+          <div aria-hidden className="bg-dots absolute -right-4 -top-6 -z-0 h-28 w-28 opacity-70" />
 
-          <div className="animate-floaty absolute -left-2 top-6 flex items-center gap-3 rounded-2xl bg-white/90 px-4 py-3 shadow-lift ring-1 ring-white backdrop-blur-md sm:-left-6">
+          <div className="glass animate-floaty absolute -left-2 top-6 flex items-center gap-3 rounded-2xl px-4 py-3 ring-1 ring-white sm:-left-6">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-pine-100 text-pine-700"><CalendarCheck className="h-5 w-5" /></span>
             <span className="text-sm leading-tight">
               <b className="block text-pine-950">Next available</b>
@@ -138,7 +156,7 @@ export function Hero() {
             </span>
           </div>
 
-          <div className="animate-floaty-slow absolute -right-2 bottom-8 flex items-center gap-3 rounded-2xl bg-white/90 px-4 py-3 shadow-lift ring-1 ring-white backdrop-blur-md sm:-right-4">
+          <div className="glass animate-floaty-slow absolute -right-2 bottom-8 flex items-center gap-3 rounded-2xl px-4 py-3 ring-1 ring-white sm:-right-4">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-600"><Siren className="h-5 w-5" /></span>
             <span className="text-sm leading-tight">
               <b className="block text-pine-950">Emergency 24/7</b>

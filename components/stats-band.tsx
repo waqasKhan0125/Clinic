@@ -29,8 +29,8 @@ export function StatsBand() {
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
       {stats.map(([to, suffix, label, decimals]) => (
-        <div key={label} className="text-center lg:text-left">
-          <dt className="font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+        <div key={label} className="group relative rounded-3xl bg-white/[0.04] px-5 py-6 text-center ring-1 ring-white/10 backdrop-blur transition duration-300 hover:bg-white/[0.08] lg:text-left">
+          <dt className="bg-gradient-to-br from-white via-pine-100 to-gold-300 bg-clip-text font-serif text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">
             <Counter to={to} suffix={suffix} decimals={decimals ?? 0} />
           </dt>
           <dd className="mt-2 text-sm text-pine-100/75">{label}</dd>

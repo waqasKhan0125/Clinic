@@ -9,6 +9,7 @@ import {
   Database, Smartphone, Phone, Lock, Eye, EyeOff, RefreshCw, Save,
   Activity, Sparkles, Baby, FlaskConical, Siren, ShieldCheck, Syringe,
   ScanLine, Pill, Bone, Brain, Ear, Thermometer,
+  TrendingUp, Zap, ArrowRight, Inbox, UserPlus, CalendarPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,9 +86,9 @@ function IconBtn({ title, onClick, danger, children }: {
 }) {
   return (
     <button type="button" title={title} aria-label={title} onClick={onClick}
-      className={cn("grid h-9 w-9 place-items-center rounded-xl ring-1 transition",
-        danger ? "bg-white text-red-600 ring-red-100 hover:bg-red-50"
-               : "bg-white text-pine-700 ring-pine-900/10 hover:bg-pine-50")}>
+      className={cn("grid h-9 w-9 place-items-center rounded-xl ring-1 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft active:translate-y-0",
+        danger ? "bg-white text-red-600 ring-red-100 hover:bg-red-50 hover:ring-red-200"
+               : "bg-white text-pine-700 ring-pine-900/10 hover:bg-pine-700 hover:text-white hover:ring-pine-700")}>
       {children}
     </button>
   );
@@ -95,9 +96,11 @@ function IconBtn({ title, onClick, danger, children }: {
 
 function EditorCard({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
-    <div className="rounded-[1.6rem] bg-white p-6 shadow-lift ring-2 ring-pine-600/30 sm:p-7">
-      <div className="mb-5 flex items-center justify-between">
-        <h3 className="font-serif text-xl font-semibold text-pine-950">{title}</h3>
+    <div className="ring-gradient rounded-[1.6rem] bg-white p-6 shadow-lift ring-2 ring-pine-600/25 sm:p-7">
+      <div className="-mx-6 -mt-6 mb-6 flex items-center justify-between rounded-t-[1.6rem] bg-gradient-to-r from-pine-50 via-mint-50 to-transparent px-6 py-4 sm:-mx-7 sm:-mt-7 sm:px-7">
+        <h3 className="flex items-center gap-2.5 font-serif text-xl font-semibold text-pine-950">
+          <span aria-hidden className="h-6 w-1 rounded-full bg-gradient-to-b from-gold-400 to-pine-600" />{title}
+        </h3>
         <IconBtn title="Close editor" onClick={onClose}><X className="h-4 w-4" /></IconBtn>
       </div>
       {children}
@@ -109,6 +112,7 @@ function SectionHead({ title, sub, action }: { title: string; sub: string; actio
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
+        <span aria-hidden className="mb-2 block h-1 w-10 rounded-full bg-gradient-to-r from-pine-500 to-gold-400" />
         <h2 className="font-serif text-3xl font-semibold tracking-tight text-pine-950">{title}</h2>
         <p className="mt-1 text-sm text-pine-950/55">{sub}</p>
       </div>
@@ -209,8 +213,10 @@ export default function AdminPage() {
 
   if (!unlocked) {
     return (
-      <div className="bg-mesh flex min-h-screen items-center justify-center px-4 py-16">
-        <div className="w-full max-w-md rounded-[2rem] bg-white p-8 shadow-lift ring-1 ring-pine-900/5 sm:p-10">
+      <div className="bg-mesh relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-16">
+        <div aria-hidden className="animate-blob pointer-events-none absolute -top-24 right-[10%] h-80 w-80 rounded-full bg-pine-300/40 blur-3xl" />
+        <div aria-hidden className="animate-blob-slow pointer-events-none absolute -bottom-24 left-[8%] h-72 w-72 rounded-full bg-gold-300/35 blur-3xl" />
+        <div className="glass ring-gradient relative w-full max-w-md rounded-[2rem] p-8 ring-1 ring-white sm:p-10">
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-pine-500 to-pine-800 text-white shadow-glow">
             <Lock className="h-7 w-7" />
           </span>
@@ -244,35 +250,37 @@ export default function AdminPage() {
 
   const sidebar = (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-3 px-5 pb-6 pt-6">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-gold-300 ring-1 ring-white/15">
+      <div className="flex items-center gap-3 px-5 pb-6 pt-6 md:max-lg:justify-center md:max-lg:px-2">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-pine-400 via-pine-600 to-pine-900 text-white shadow-glow ring-1 ring-white/30">
           <HeartPulse className="h-5 w-5" />
         </span>
-        <span className="min-w-0 leading-tight">
+        <span className="min-w-0 leading-tight md:max-lg:hidden">
           <b className="block truncate font-serif text-lg text-white">{data.settings.clinicName}</b>
           <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-pine-300">Admin Panel</span>
         </span>
       </div>
       <nav className="flex-1 space-y-1 px-3">
         {TABS.map(t => (
-          <button key={t.id} onClick={() => { setTab(t.id); setMenuOpen(false); }}
-            className={cn("flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-[15px] font-medium transition",
-              tab === t.id ? "bg-white text-pine-950 shadow-soft" : "text-pine-100/80 hover:bg-white/10 hover:text-white")}>
-            <t.icon className="h-5 w-5 shrink-0" />
-            <span className="flex-1">{t.label}</span>
+          <button key={t.id} title={t.label} onClick={() => { setTab(t.id); setMenuOpen(false); }}
+            className={cn("group relative flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-[15px] font-medium transition-all duration-300 md:max-lg:justify-center md:max-lg:px-2",
+              tab === t.id ? "bg-gradient-to-r from-white to-pine-50 text-pine-950 shadow-lift" : "text-pine-100/80 hover:translate-x-0.5 hover:bg-white/10 hover:text-white")}>
+            {tab === t.id && <span aria-hidden className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full bg-gradient-to-b from-gold-400 to-pine-500 md:max-lg:hidden" />}
+            <t.icon className={cn("h-5 w-5 shrink-0 transition", tab === t.id ? "text-pine-700" : "group-hover:scale-110")} />
+            <span className="flex-1 md:max-lg:hidden">{t.label}</span>
             {t.id === "appointments" && pending > 0 && (
-              <span className="rounded-full bg-gold-400 px-2 py-0.5 text-xs font-bold text-pine-950">{pending}</span>
+              <span className="animate-pulse-ring rounded-full bg-gold-400 px-2 py-0.5 text-xs font-bold text-pine-950 md:max-lg:absolute md:max-lg:right-1 md:max-lg:top-1 md:max-lg:px-1.5">{pending}</span>
             )}
           </button>
         ))}
       </nav>
       <div className="space-y-1 px-3 pb-6 pt-4">
-        <Link href="/" className="flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-medium text-pine-100/80 transition hover:bg-white/10 hover:text-white">
-          <Globe className="h-5 w-5" /> View website
+        <Link href="/" title="View website" className="flex items-center gap-3 rounded-2xl px-4 py-3 text-[15px] font-medium text-pine-100/80 transition hover:bg-white/10 hover:text-white md:max-lg:justify-center md:max-lg:px-2">
+          <Globe className="h-5 w-5 shrink-0" /> <span className="md:max-lg:hidden">View website</span>
         </Link>
         <button onClick={() => { sessionStorage.removeItem("shifacare-admin"); setUnlocked(false); }}
-          className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-[15px] font-medium text-pine-100/80 transition hover:bg-white/10 hover:text-white">
-          <LogOut className="h-5 w-5" /> Log out
+          title="Log out"
+          className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-[15px] font-medium text-pine-100/80 transition hover:bg-white/10 hover:text-white md:max-lg:justify-center md:max-lg:px-2">
+          <LogOut className="h-5 w-5 shrink-0" /> <span className="md:max-lg:hidden">Log out</span>
         </button>
       </div>
     </div>
@@ -280,19 +288,19 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-mint-50">
-      <aside className="bg-mesh-dark fixed inset-y-0 left-0 z-40 hidden w-72 lg:block">{sidebar}</aside>
+      <aside className="bg-mesh-dark fixed inset-y-0 left-0 z-40 hidden w-20 shadow-lift md:block lg:w-72">{sidebar}</aside>
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 md:hidden">
           <button aria-label="Close menu" className="absolute inset-0 bg-pine-950/50 backdrop-blur-sm"
             onClick={() => setMenuOpen(false)} />
           <aside className="bg-mesh-dark absolute inset-y-0 left-0 w-72 shadow-lift">{sidebar}</aside>
         </div>
       )}
 
-      <div className="lg:pl-72">
+      <div className="md:pl-20 lg:pl-72">
         <header className="sticky top-0 z-30 border-b border-pine-900/5 bg-white/85 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
-            <button className="grid h-10 w-10 place-items-center rounded-xl text-pine-900 hover:bg-pine-50 lg:hidden"
+            <button className="grid h-10 w-10 place-items-center rounded-xl text-pine-900 hover:bg-pine-50 md:hidden"
               aria-label="Open menu" onClick={() => setMenuOpen(true)}>
               <Menu className="h-5 w-5" />
             </button>
@@ -301,6 +309,7 @@ export default function AdminPage() {
                 {TABS.find(t => t.id === tab)?.label}
               </h1>
               <p className="hidden text-xs text-pine-950/50 sm:block">
+                {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} ·{" "}
                 {isSupabaseConfigured
                   ? "Connected to Supabase database"
                   : "Demo mode — changes save in this browser until Supabase is connected"}
@@ -333,7 +342,7 @@ export default function AdminPage() {
       </div>
 
       {toast && (
-        <div className="fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-full bg-pine-950 px-5 py-3 text-sm font-semibold text-white shadow-lift">
+        <div className="animate-toast-in fixed bottom-6 left-1/2 z-[60] flex items-center gap-2 rounded-full bg-gradient-to-r from-pine-900 to-pine-950 px-5 py-3 text-sm font-semibold text-white shadow-lift ring-1 ring-white/15">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-300" /> {toast}
         </div>
       )}
@@ -348,13 +357,15 @@ function Dashboard({ data, appointments, today, go, refresh, loading }: {
   go: (t: Tab) => void; refresh: () => void; loading: boolean;
 }) {
   const stats = [
-    { icon: CalendarCheck, value: appointments.length, label: "Total appointments", tab: "appointments" as Tab },
-    { icon: Clock, value: appointments.filter(a => a.appointment_date === today).length, label: "Booked for today", tab: "appointments" as Tab },
-    { icon: Hourglass, value: appointments.filter(a => (a.status || "pending") === "pending").length, label: "Pending requests", tab: "appointments" as Tab },
-    { icon: Stethoscope, value: data.doctors.filter(d => d.available).length, label: "Doctors available", tab: "doctors" as Tab },
-    { icon: HeartPulse, value: data.services.filter(s => s.available).length, label: "Services live", tab: "services" as Tab },
-    { icon: Star, value: data.reviews.length, label: "Patient reviews", tab: "reviews" as Tab },
+    { icon: CalendarCheck, value: appointments.length, label: "Total appointments", tab: "appointments" as Tab, grad: "from-pine-500 to-pine-800", soft: "from-pine-50 to-white" },
+    { icon: Clock, value: appointments.filter(a => a.appointment_date === today).length, label: "Booked for today", tab: "appointments" as Tab, grad: "from-teal-400 to-pine-700", soft: "from-teal-50 to-white" },
+    { icon: Hourglass, value: appointments.filter(a => (a.status || "pending") === "pending").length, label: "Pending requests", tab: "appointments" as Tab, grad: "from-amber-400 to-orange-500", soft: "from-amber-50 to-white" },
+    { icon: Stethoscope, value: data.doctors.filter(d => d.available).length, label: "Doctors available", tab: "doctors" as Tab, grad: "from-emerald-400 to-pine-700", soft: "from-emerald-50 to-white" },
+    { icon: HeartPulse, value: data.services.filter(s => s.available).length, label: "Services live", tab: "services" as Tab, grad: "from-gold-400 to-gold-600", soft: "from-amber-50 to-white" },
+    { icon: Star, value: data.reviews.length, label: "Patient reviews", tab: "reviews" as Tab, grad: "from-violet-400 to-purple-600", soft: "from-violet-50 to-white" },
   ];
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
   const last7 = useMemo(() => {
     const days: { label: string; count: number }[] = [];
@@ -379,10 +390,40 @@ function Dashboard({ data, appointments, today, go, refresh, loading }: {
 
   return (
     <div className="space-y-8">
-      <SectionHead title="Welcome back 👋" sub="Your whole clinic website, managed from one place."
-        action={<Button variant="outline" onClick={refresh} disabled={loading}>
-          <RefreshCw className={loading ? "animate-spin" : ""} /> Refresh data
-        </Button>} />
+      <div className="bg-mesh-dark relative overflow-hidden rounded-[1.8rem] px-6 py-7 text-white shadow-lift sm:px-8">
+        <div aria-hidden className="bg-dots-light pointer-events-none absolute right-0 top-0 h-40 w-64 opacity-60 [mask-image:radial-gradient(70%_70%_at_85%_15%,black,transparent)]" />
+        <div aria-hidden className="animate-blob pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-pine-400/25 blur-3xl" />
+        <div className="relative flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-300">
+              {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+              {greeting}, <em className="text-gradient italic">{data.settings.clinicName}</em>
+            </h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-pine-100/80">
+              Your whole clinic website, managed from one place.
+              {appointments.filter(a => (a.status || "pending") === "pending").length > 0
+                ? ` ${appointments.filter(a => (a.status || "pending") === "pending").length} appointment request(s) waiting for confirmation.`
+                : " No pending requests right now."}
+            </p>
+          </div>
+          <Button variant="outline" onClick={refresh} disabled={loading}
+            className="border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20 hover:text-white">
+            <RefreshCw className={loading ? "animate-spin" : ""} /> Refresh data
+          </Button>
+        </div>
+        <div className="relative mt-6 flex flex-wrap gap-2.5">
+          {([[UserPlus, "Add doctor", "doctors"], [CalendarPlus, "View appointments", "appointments"],
+             [HeartPulse, "Manage services", "services"], [Settings, "Website settings", "settings"]] as const).map(([Icon, label, t]) => (
+            <button key={label} onClick={() => go(t)}
+              className="glass-dark group flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:-translate-y-0.5 hover:bg-white/20">
+              <Zap className="h-3.5 w-3.5 text-gold-300" /> <Icon className="h-4 w-4" /> {label}
+              <ArrowRight className="h-3.5 w-3.5 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+            </button>
+          ))}
+        </div>
+      </div>
 
       {!isSupabaseConfigured && (
         <div className="flex gap-3 rounded-[1.6rem] bg-amber-50 p-5 ring-1 ring-amber-200">
@@ -395,34 +436,57 @@ function Dashboard({ data, appointments, today, go, refresh, loading }: {
         </div>
       )}
 
+      {loading && appointments.length === 0 ? (
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-3" aria-label="Loading statistics">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="ring-gradient rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:p-6">
+              <div className="skeleton h-11 w-11 rounded-2xl" />
+              <div className="skeleton mt-4 h-8 w-16 rounded-lg" />
+              <div className="skeleton mt-2 h-4 w-28 rounded-lg" />
+            </div>
+          ))}
+        </div>
+      ) : (
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-        {stats.map(s => (
+        {stats.map((s, idx) => {
+          const pts = last7.map((d, i) => `${(i / 6) * 96},${30 - (d.count / maxDay) * 24}`).join(" ");
+          return (
           <button key={s.label} onClick={() => go(s.tab)}
-            className="group rounded-[1.6rem] bg-white p-5 text-left shadow-soft ring-1 ring-pine-900/5 transition hover:-translate-y-0.5 hover:shadow-lift sm:p-6">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-pine-50 text-pine-700 transition group-hover:bg-pine-700 group-hover:text-white">
+            className={cn("ring-gradient group relative overflow-hidden rounded-[1.6rem] bg-gradient-to-br p-5 text-left shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-6", s.soft)}>
+            <span className={cn("grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-glow transition duration-300 group-hover:scale-110 group-hover:-rotate-6", s.grad)}>
               <s.icon className="h-5 w-5" />
             </span>
             <b className="mt-4 block font-serif text-3xl font-semibold text-pine-950">{s.value}</b>
             <span className="text-sm text-pine-950/55">{s.label}</span>
+            <svg aria-hidden viewBox="0 0 96 32" className="absolute bottom-4 right-4 h-8 w-24 opacity-50 transition group-hover:opacity-90" preserveAspectRatio="none">
+              <polyline points={pts} fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+                className={idx % 3 === 1 ? "stroke-gold-500" : "stroke-pine-500"} />
+            </svg>
+            <span className="mt-2 flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-pine-600 opacity-0 transition group-hover:opacity-100">
+              <TrendingUp className="h-3.5 w-3.5" /> Open
+            </span>
           </button>
-        ))}
+          );
+        })}
       </div>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <div className="rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5">
+        <div className="ring-gradient rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5">
           <h3 className="font-serif text-lg font-semibold text-pine-950">Appointments — last 7 days</h3>
           <div className="mt-6 flex h-36 items-end gap-2 sm:gap-3">
             {last7.map((d, i) => (
               <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
                 <span className="text-xs font-bold text-pine-800">{d.count || ""}</span>
-                <div className="w-full rounded-t-xl bg-gradient-to-t from-pine-700 to-pine-400 transition-all"
-                  style={{ height: `${Math.max(5, (d.count / maxDay) * 72)}%` }} />
+                <div title={`${d.label}: ${d.count} appointment(s)`}
+                  className="animate-bar-grow w-full origin-bottom cursor-pointer rounded-t-xl bg-gradient-to-t from-pine-800 via-pine-600 to-gold-400 shadow-sm transition-all duration-300 hover:brightness-125"
+                  style={{ height: `${Math.max(5, (d.count / maxDay) * 72)}%`, animationDelay: `${i * 70}ms` }} />
                 <span className="text-[11px] font-medium text-pine-950/45">{d.label}</span>
               </div>
             ))}
           </div>
         </div>
-        <div className="rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5">
+        <div className="ring-gradient rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5">
           <h3 className="font-serif text-lg font-semibold text-pine-950">Most booked services</h3>
           {byService.length === 0 ? (
             <p className="mt-6 text-sm text-pine-950/50">No appointments yet — bookings from the website will appear here.</p>
@@ -435,7 +499,7 @@ function Dashboard({ data, appointments, today, go, refresh, loading }: {
                     <b className="text-pine-800">{n}</b>
                   </div>
                   <div className="h-2.5 overflow-hidden rounded-full bg-pine-50">
-                    <div className="h-full rounded-full bg-gradient-to-r from-pine-600 to-gold-400"
+                    <div title={`${name}: ${n}`} className="h-full rounded-full bg-gradient-to-r from-pine-700 via-pine-500 to-gold-400 transition-all duration-700"
                       style={{ width: `${(n / maxService) * 100}%` }} />
                   </div>
                 </div>
@@ -445,21 +509,34 @@ function Dashboard({ data, appointments, today, go, refresh, loading }: {
         </div>
       </div>
 
-      <div className="rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5">
+      <div className="ring-gradient rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5">
         <div className="flex items-center justify-between">
-          <h3 className="font-serif text-lg font-semibold text-pine-950">Latest appointment requests</h3>
+          <h3 className="flex items-center gap-2 font-serif text-lg font-semibold text-pine-950">
+            <Activity className="h-5 w-5 text-pine-600" /> Recent activity
+          </h3>
           <Button variant="outline" size="sm" onClick={() => go("appointments")}>View all</Button>
         </div>
         {appointments.length === 0 ? (
-          <p className="mt-4 text-sm text-pine-950/50">No requests yet. Share your website link to start receiving bookings.</p>
+          <div className="mt-4 rounded-3xl bg-mint-50 px-6 py-10 text-center ring-1 ring-pine-900/5">
+            <Inbox className="mx-auto h-10 w-10 text-pine-300" />
+            <p className="mt-3 font-semibold text-pine-950">No requests yet</p>
+            <p className="mx-auto mt-1 max-w-sm text-sm text-pine-950/55">Share your website link to start receiving bookings — new requests will appear here instantly.</p>
+          </div>
         ) : (
-          <ul className="mt-4 divide-y divide-pine-900/5">
+          <ul className="relative mt-5 space-y-1 before:absolute before:bottom-4 before:left-[21px] before:top-4 before:w-px before:bg-gradient-to-b before:from-pine-200 before:to-transparent">
             {appointments.slice(0, 5).map(a => (
-              <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-sm">
-                <b className="text-pine-950">{a.patient_name}</b>
-                <span className="text-pine-950/55">{a.doctor} · {a.appointment_date} · {a.appointment_time}</span>
-                <span className={cn("ml-auto rounded-full px-2.5 py-1 text-xs font-bold capitalize",
-                  statusStyle[a.status || "pending"])}>{a.status || "pending"}</span>
+              <li key={a.id} className="relative flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl px-2 py-2.5 text-sm transition hover:bg-mint-50">
+                <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-pine-500 to-pine-800 font-serif text-sm font-semibold text-white shadow-glow ring-2 ring-white">
+                  {a.patient_name.split(" ").map(w => w[0]).slice(0, 2).join("")}
+                </span>
+                <span className="min-w-0">
+                  <b className="block truncate text-pine-950">{a.patient_name}</b>
+                  <span className="text-pine-950/55">{a.doctor} · {a.appointment_date} · {a.appointment_time}</span>
+                </span>
+                <span className={cn("ml-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold capitalize",
+                  statusStyle[a.status || "pending"])}>
+                  <span className="h-1.5 w-1.5 rounded-full bg-current" />{a.status || "pending"}
+                </span>
               </li>
             ))}
           </ul>
@@ -526,7 +603,7 @@ function DoctorsManager({ data, update }: { data: SiteData; update: Update }) {
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         {data.doctors.map((d, i) => (
-          <article key={d.id} className={cn("flex gap-4 rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5",
+          <article key={d.id} className={cn("flex gap-4 ring-gradient rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift",
             !d.available && "opacity-60")}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={d.img} alt="" className="h-20 w-20 shrink-0 rounded-2xl object-cover object-top" />
@@ -562,7 +639,13 @@ function DoctorsManager({ data, update }: { data: SiteData; update: Update }) {
           </article>
         ))}
       </div>
-      {data.doctors.length === 0 && <p className="text-sm text-pine-950/50">No doctors yet — add your first doctor above.</p>}
+      {data.doctors.length === 0 && (
+        <div className="rounded-[1.6rem] bg-white px-6 py-12 text-center shadow-soft ring-1 ring-pine-900/5">
+          <Stethoscope className="mx-auto h-10 w-10 text-pine-300" />
+          <p className="mt-3 font-semibold text-pine-950">No doctors yet</p>
+          <p className="mt-1 text-sm text-pine-950/55">Add your first doctor with the button above — it appears on the website instantly.</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -622,7 +705,7 @@ function ServicesManager({ data, update }: { data: SiteData; update: Update }) {
         {data.services.map((s, i) => {
           const Icon = serviceIcons[s.icon] || Stethoscope;
           return (
-            <article key={s.id} className={cn("rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5",
+            <article key={s.id} className={cn("ring-gradient rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift",
               !s.available && "opacity-60")}>
               <div className="flex items-start gap-4">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-pine-50 text-pine-700">
@@ -660,7 +743,13 @@ function ServicesManager({ data, update }: { data: SiteData; update: Update }) {
           );
         })}
       </div>
-      {data.services.length === 0 && <p className="text-sm text-pine-950/50">No services yet — add your first service above.</p>}
+      {data.services.length === 0 && (
+        <div className="rounded-[1.6rem] bg-white px-6 py-12 text-center shadow-soft ring-1 ring-pine-900/5">
+          <HeartPulse className="mx-auto h-10 w-10 text-pine-300" />
+          <p className="mt-3 font-semibold text-pine-950">No services yet</p>
+          <p className="mt-1 text-sm text-pine-950/55">Add your first service with the button above — fees show on the website and in booking.</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -673,6 +762,18 @@ function AppointmentsManager({ rows, mode, loading, reload, setRows, notify }: {
 }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(el.tagName)) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const filtered = rows.filter(a => {
     const q = query.trim().toLowerCase();
     const matchQ = !q || [a.patient_name, a.phone, a.doctor, a.service]
@@ -704,8 +805,9 @@ function AppointmentsManager({ rows, mode, loading, reload, setRows, notify }: {
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-pine-950/40" />
-          <Input className="pl-11" placeholder="Search patient, phone, doctor or service…"
+          <Input ref={searchRef} className="pl-11 pr-12" placeholder="Search patient, phone, doctor or service…"
             value={query} onChange={e => setQuery(e.target.value)} />
+          <kbd aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 rounded-md bg-pine-50 px-2 py-0.5 text-xs font-bold text-pine-700 ring-1 ring-pine-100">/</kbd>
         </div>
         <Select className="h-12 rounded-2xl sm:w-48" value={status} onChange={e => setStatus(e.target.value)}>
           <option value="all">All statuses</option>
@@ -723,9 +825,9 @@ function AppointmentsManager({ rows, mode, loading, reload, setRows, notify }: {
       ) : (
         <div className="space-y-3">
           {filtered.map(a => (
-            <article key={a.id} className="rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5">
+            <article key={a.id} className="ring-gradient ring-gradient rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
               <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-pine-50 font-serif font-semibold text-pine-800">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-pine-500 to-pine-800 font-serif font-semibold text-white shadow-glow">
                   {a.patient_name.split(" ").map(w => w[0]).slice(0, 2).join("")}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -738,8 +840,11 @@ function AppointmentsManager({ rows, mode, loading, reload, setRows, notify }: {
                   </p>
                   {a.message && <p className="mt-2 rounded-xl bg-mint-50 px-3.5 py-2.5 text-sm text-pine-950/70">“{a.message}”</p>}
                 </div>
-                <span className={cn("rounded-full px-3 py-1 text-xs font-bold capitalize",
-                  statusStyle[a.status || "pending"])}>{a.status || "pending"}</span>
+                <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold capitalize",
+                  statusStyle[a.status || "pending"])}>
+                  <span className={cn("h-1.5 w-1.5 rounded-full bg-current", (a.status || "pending") === "pending" && "animate-pulse")} />
+                  {a.status || "pending"}
+                </span>
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <Select className="h-10 w-44 rounded-xl" value={a.status || "pending"}
@@ -805,7 +910,7 @@ function ReviewsManager({ data, update }: { data: SiteData; update: Update }) {
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         {data.reviews.map((r, i) => (
-          <article key={r.id} className="rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5">
+          <article key={r.id} className="ring-gradient rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
             <div className="flex gap-1">
               {Array.from({ length: r.stars }).map((_, s) => (
                 <Star key={s} className="h-4 w-4 fill-gold-500 text-gold-500" />))}
@@ -863,7 +968,7 @@ function FaqsManager({ data, update }: { data: SiteData; update: Update }) {
       )}
       <div className="space-y-3">
         {data.faqs.map((f, i) => (
-          <article key={f.id} className="rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5">
+          <article key={f.id} className="ring-gradient rounded-[1.6rem] bg-white p-5 shadow-soft ring-1 ring-pine-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
             <h3 className="font-serif text-lg font-semibold text-pine-950">{f.q}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-pine-950/60">{f.a}</p>
             <div className="mt-4 flex gap-1.5">
@@ -916,7 +1021,7 @@ function SettingsManager({ data, update, notify }: { data: SiteData; update: Upd
   return (
     <div className="space-y-6">
       <SectionHead title="Website Settings" sub="Clinic name, contact details and homepage text." />
-      <div className="rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5 sm:p-7">
+      <div className="ring-gradient ring-gradient rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5 sm:p-7">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Clinic name"><Input value={draft.clinicName} onChange={set("clinicName")} /></Field>
           <Field label="Tagline"><Input value={draft.tagline} onChange={set("tagline")} /></Field>
@@ -939,7 +1044,7 @@ function SettingsManager({ data, update, notify }: { data: SiteData; update: Upd
         </div>
       </div>
 
-      <div className="rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5 sm:p-7">
+      <div className="ring-gradient ring-gradient rounded-[1.6rem] bg-white p-6 shadow-soft ring-1 ring-pine-900/5 sm:p-7">
         <h3 className="flex items-center gap-2 font-serif text-xl font-semibold text-pine-950">
           <Database className="h-5 w-5 text-pine-600" /> Backup & publish data
         </h3>

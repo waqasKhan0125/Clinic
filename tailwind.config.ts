@@ -27,11 +27,30 @@ const config: Config = {
     keyframes: {
       marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
       floaty: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-9px)" } },
+      blob: {
+        "0%,100%": { transform: "translate(0,0) scale(1)" },
+        "33%": { transform: "translate(36px,-28px) scale(1.12)" },
+        "66%": { transform: "translate(-28px,22px) scale(0.94)" },
+      },
+      "blob-slow": {
+        "0%,100%": { transform: "translate(0,0) scale(1)" },
+        "50%": { transform: "translate(-44px,-30px) scale(1.16)" },
+      },
+      "pulse-ring": {
+        "0%": { boxShadow: "0 0 0 0 rgba(16,185,129,.55)" },
+        "70%": { boxShadow: "0 0 0 7px rgba(16,185,129,0)" },
+        "100%": { boxShadow: "0 0 0 0 rgba(16,185,129,0)" },
+      },
+      "bar-grow": { from: { transform: "scaleY(0)" }, to: { transform: "scaleY(1)" } },
     },
     animation: {
       marquee: "marquee 34s linear infinite",
       floaty: "floaty 5s ease-in-out infinite",
       "floaty-slow": "floaty 7s ease-in-out infinite",
+      blob: "blob 16s ease-in-out infinite",
+      "blob-slow": "blob-slow 22s ease-in-out infinite",
+      "pulse-ring": "pulse-ring 2s ease-out infinite",
+      "bar-grow": "bar-grow .8s cubic-bezier(.22,1,.36,1) both",
     },
   }},
   plugins: [],

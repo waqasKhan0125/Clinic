@@ -29,7 +29,7 @@ export function Header() {
         scrolled ? "bg-white/85 shadow-soft ring-1 ring-pine-900/5 backdrop-blur-xl" : "bg-white/55 ring-1 ring-white/60 backdrop-blur-md"
       )}>
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-pine-500 to-pine-800 text-white shadow-glow">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-pine-400 via-pine-600 to-pine-900 text-white shadow-glow ring-1 ring-white/40 transition-transform duration-300 hover:rotate-6 hover:scale-105">
             <HeartPulse className="h-5 w-5" />
           </span>
           <span className="leading-none">
@@ -39,7 +39,7 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-1 lg:flex">
           {links.map(([label, href]) => (
-            <Link key={href} href={href} className="rounded-full px-3.5 py-2 text-sm font-medium text-pine-950/70 transition hover:bg-pine-50 hover:text-pine-800">{label}</Link>
+            <Link key={href} href={href} className="group relative rounded-full px-3.5 py-2 text-sm font-medium text-pine-950/70 transition hover:text-pine-800">{label}<span aria-hidden className="absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-pine-500 to-gold-500 transition-transform duration-300 group-hover:scale-x-100" /></Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
